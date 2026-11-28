@@ -1,0 +1,23 @@
+# Виртуальное окружение
+.venv/
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+
+# Локальная база Django и временные файлы SQLite
+db.sqlite3
+db.sqlite3-*
+
+# Локальные переменные окружения
+.env
+.env.*
+!.env.example
+
+# Загруженные файлы и результат collectstatic
+/uni/media/
+/uni/staticfiles/
+/uni/static/
+
+# Логи
+*.log
