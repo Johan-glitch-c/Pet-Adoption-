@@ -33,10 +33,11 @@ class Pets(models.Model):
     }
     name = models.CharField(max_length = 100)
     description = models.TextField(blank = True, null = True)
-    age = models.IntegerField(default = 0, validators = [MinValueValidator(0)])
+    age = models.DecimalField(max_digits = 3,decimal_places = 1,default = 0, validators = [MinValueValidator(0)])
     gender = models.CharField(max_length = 2, choices = GENDERS, default = "NL")
     type_of_animal = models.ForeignKey(Types, on_delete = models.CASCADE, related_name = 'type')
     speice = models.ForeignKey(Speice, on_delete = models.CASCADE, related_name = 'speices')
+    img = models.ImageField(upload_to = 'pets_photos/',blank = True, null = True)
 
 
     class Meta:

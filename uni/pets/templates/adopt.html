@@ -1,0 +1,202 @@
+{% load static %}
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="title.adopt">Заявка на усыновление — Анкета кандидата | Свой двор</title>
+    <link rel="stylesheet" href="{%static 'css/style.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Шапка сайта (в Django выносится в templates/includes/header.html) -->
+    <header class="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo">
+                <span class="logo__mark"></span>
+                <span class="logo__text"><span data-i18n="brand.name">Свой двор</span><span class="logo__dot">.</span></span>
+            </a>
+            <nav class="nav" id="navMenu">
+                <a href="{% url 'index' %}" class="nav__link active" data-i18n="nav.home">Главная</a>
+                <a href="{% url 'catalog'%}" class="nav__link" data-i18n="nav.catalog">Объявления</a>
+                <a href="{% url 'about'%}" class="nav__link" data-i18n="nav.about">О нас</a>
+                <a href="{% url 'adopt' %}" class="nav__link" data-i18n="nav.adopt">Заявка на усыновление</a>
+            </nav>
+            <div class="header__actions">
+                <div class="lang-switcher" role="group" aria-label="Language switcher">
+                    <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+                    <button type="button" class="lang-btn" data-lang="az">AZ</button>
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <a href="adopt.html" class="btn btn--primary btn--sm" data-i18n="nav.cta">Подать заявку</a>
+                <button class="burger" id="burgerBtn" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Заголовок страницы -->
+    <section class="page-head">
+        <div class="container reveal">
+            <div class="breadcrumbs">
+                <a href="index.html" data-i18n="nav.home">Главная</a>
+                <span>/</span>
+                <span data-i18n="nav.adopt">Заявка на усыновление</span>
+            </div>
+            <h1 class="page-head__title" data-i18n="adopt_page.title">Анкета кандидата на усыновление</h1>
+            <p class="page-head__desc" data-i18n="adopt_page.desc">
+                Заполните форму ниже. Эта информация поможет куратору подготовиться к разговору и подобрать оптимальное время для знакомства.
+            </p>
+        </div>
+    </section>
+
+    <!-- Основной блок формы -->
+    <section class="adopt-section adopt-section--page">
+        <div class="container">
+            <div class="form-wrapper reveal">
+                <div class="form-info">
+                    <div class="badge" data-i18n="form.badge">Условия передачи</div>
+                    <h2 class="section-title" data-i18n="form.info_title">Перед отправкой анкеты</h2>
+                    <p class="form-info__text" data-i18n="form.info_text">
+                        Мы стремимся к тому, чтобы питомец и будущий хозяин подходили друг другу по темпераменту и ритму жизни.
+                    </p>
+                    <ul class="form-checklist">
+                        <li data-i18n="form.check1">Передача животных осуществляется бесплатно</li>
+                        <li data-i18n="form.check2">Обязательно наличие сеток «антикошка» для кошек</li>
+                        <li data-i18n="form.check3">Только лицам старше 21 года при наличии удостоверения личности</li>
+                        <li data-i18n="form.check4">Возможна предварительная консультация с кинологом</li>
+                    </ul>
+
+                    <div class="info-note" data-i18n-html="form.note">
+                        <strong>Срок рассмотрения:</strong> обычно куратор перезванивает в день обращения с 10:00 до 20:00.
+                    </div>
+                </div>
+
+                <!-- Форма подготовлена для Django (POST + CSRF + автоматический выбор ?pet=ID из URL) -->
+                <form class="adopt-form" id="adoptionForm" action="/api/adopt/" method="POST" novalidate>
+                    <!-- В Django шаблоне замените на {% csrf_token %} -->
+                    <input type="hidden" name="csrfmiddlewaretoken" value="django-csrf-placeholder">
+
+                    <div class="form-group">
+                        <label for="petSelect" class="form-label" data-i18n="form.label_pet">Выбранный питомец *</label>
+                        <select id="petSelect" name="pet_id" class="form-control" required>
+                            <option value="" disabled selected data-i18n="form.opt_placeholder">Выберите животное из списка</option>
+                            <option value="1" data-i18n="form.opt_pet1">Оливер (Собака, 2 года)</option>
+                            <option value="2" data-i18n="form.opt_pet2">Марта (Кошка, 1.5 года)</option>
+                            <option value="3" data-i18n="form.opt_pet3">Бруно (Собака, 8 месяцев)</option>
+                            <option value="4" data-i18n="form.opt_pet4">Север (Кошка, 3 года)</option>
+                            <option value="5" data-i18n="form.opt_pet5">Грета (Собака, 4.5 года)</option>
+                            <option value="6" data-i18n="form.opt_pet6">Луна (Кошка, 7 месяцев)</option>
+                            <option value="consultation" data-i18n="form.opt_consult">Нужна консультация по выбору питомца</option>
+                        </select>
+                        <span class="form-error" id="petSelectError"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName" class="form-label" data-i18n="form.label_name">Ваше имя и фамилия *</label>
+                            <input type="text" id="fullName" name="full_name" class="form-control" placeholder="Лейла Алиева" data-i18n-placeholder="form.ph_name" required>
+                            <span class="form-error" id="fullNameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ageInput" class="form-label" data-i18n="form.label_age">Ваш возраст *</label>
+                            <input type="number" id="ageInput" name="applicant_age" min="18" max="99" class="form-control" placeholder="28" required>
+                            <span class="form-error" id="ageInputError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone" class="form-label" data-i18n="form.label_phone">Телефон для связи *</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="+994 (50) 000-00-00" required>
+                            <span class="form-error" id="phoneError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label" data-i18n="form.label_email">Электронная почта</label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="name@example.az">
+                            <span class="form-error" id="emailError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="housing" class="form-label" data-i18n="form.label_housing">Условия проживания *</label>
+                            <select id="housing" name="housing_type" class="form-control" required>
+                                <option value="own_apartment" data-i18n="form.opt_own">Собственная квартира</option>
+                                <option value="rent_apartment" data-i18n="form.opt_rent">Съёмная квартира (есть согласие)</option>
+                                <option value="private_house" data-i18n="form.opt_house">Частный дом</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="otherPets" class="form-label" data-i18n="form.label_other_pets">Другие животные дома</label>
+                            <select id="otherPets" name="other_pets" class="form-control">
+                                <option value="none" data-i18n="form.opt_none">Нет других животных</option>
+                                <option value="cat" data-i18n="form.opt_cat">Есть кошка / кот</option>
+                                <option value="dog" data-i18n="form.opt_dog">Есть собака</option>
+                                <option value="multiple" data-i18n="form.opt_multi">Несколько питомцев</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="form-label" data-i18n="form.label_comment">Опыт содержания и комментарий</label>
+                        <textarea id="message" name="comment" rows="4" class="form-control" placeholder="Расскажите, был ли у вас опыт содержания животных, сколько часов в день питомец будет оставаться один и в какое время вам удобно принять звонок." data-i18n-placeholder="form.ph_comment"></textarea>
+                    </div>
+
+                    <div class="form-group form-group--checkbox">
+                        <label class="checkbox">
+                            <input type="checkbox" id="agreement" name="agreement" required>
+                            <span class="checkbox__box"></span>
+                            <span class="checkbox__label" data-i18n="form.agreement">Согласен на обработку персональных данных и условия передачи животного по договору ответственного содержания *</span>
+                        </label>
+                        <span class="form-error" id="agreementError"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--full btn--lg" id="submitBtn">
+                        <span class="btn__text" data-i18n="form.submit">Отправить заявку</span>
+                    </button>
+
+                    <!-- Уведомление об успешной отправке -->
+                    <div class="form-alert form-alert--success" id="formSuccess" role="status" hidden data-i18n-html="form.success">
+                        <strong>Заявка успешно зарегистрирована.</strong> Куратор свяжется с вами по указанному телефону в ближайшее рабочее время.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал сайта (в Django выносится в templates/includes/footer.html) -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div class="footer__brand">
+                <a href="index.html" class="logo">
+                    <span class="logo__mark"></span>
+                    <span class="logo__text"><span data-i18n="brand.name">Свой двор</span><span class="logo__dot">.</span></span>
+                </a>
+                <p class="footer__copy" data-i18n="footer.copy">Платформа ответственного поиска хозяев для домашних животных.</p>
+            </div>
+            <div class="footer__links">
+                <a href="index.html" data-i18n="nav.home">Главная</a>
+                <a href="catalog.html" data-i18n="nav.catalog">Объявления</a>
+                <a href="about.html" data-i18n="nav.about">О нас</a>
+                <a href="adopt.html" data-i18n="footer.form">Заявка</a>
+            </div>
+            <div class="footer__contacts">
+                <span data-i18n="footer.hours">Ежедневно с 10:00 до 20:00</span>
+                <a href="tel:+994500000000">+994 (50) 000-00-00</a>
+                <a href="mailto:info@svoydvor.example">info@svoydvor.example</a>
+            </div>
+        </div>
+    </footer>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

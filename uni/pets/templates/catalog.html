@@ -1,0 +1,340 @@
+{% load static%}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="title.catalog">Объявления — Животные, ищущие хозяев | Свой двор</title>
+    <link rel="stylesheet" href="{% static 'css/style.css'%}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Шапка сайта (в Django выносится в templates/includes/header.html) -->
+    <header class="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo">
+                <span class="logo__mark"></span>
+                <span class="logo__text"><span data-i18n="brand.name">Свой двор</span><span class="logo__dot">.</span></span>
+            </a>
+            <nav class="nav" id="navMenu">
+                <a href="{% url 'index' %}" class="nav__link active" data-i18n="nav.home">Главная</a>
+                <a href="{% url 'catalog'%}" class="nav__link" data-i18n="nav.catalog">Объявления</a>
+                <a href="{% url 'about'%}" class="nav__link" data-i18n="nav.about">О нас</a>
+                <a href="{% url 'adopt' %}" class="nav__link" data-i18n="nav.adopt">Заявка на усыновление</a>
+            </nav>
+            <div class="header__actions">
+                <div class="lang-switcher" role="group" aria-label="Language switcher">
+                    <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+                    <button type="button" class="lang-btn" data-lang="az">AZ</button>
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <a href="adopt.html" class="btn btn--primary btn--sm" data-i18n="nav.cta">Подать заявку</a>
+                <button class="burger" id="burgerBtn" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Заголовок страницы -->
+    <section class="page-head">
+        <div class="container reveal">
+            <div class="breadcrumbs">
+                <a href="index.html" data-i18n="nav.home">Главная</a>
+                <span>/</span>
+                <span data-i18n="nav.catalog">Объявления</span>
+            </div>
+            <h1 class="page-head__title" data-i18n="catalog_page.title">Животные, ищущие хозяев</h1>
+            <p class="page-head__desc" data-i18n="catalog_page.desc">
+                Все подопечные прошли ветеринарный осмотр, вакцинацию и готовы к переезду в новый дом по договору.
+            </p>
+        </div>
+    </section>
+
+    <!-- Панель фильтрации и поиска -->
+    <section class="catalog catalog--page">
+        <div class="container">
+            <div class="filter-bar reveal">
+                <div class="filters" role="group" aria-label="Вид животного">
+                    <button class="filter-btn active" data-filter="all" data-i18n="filter.all">Все (6)</button>
+                    <button class="filter-btn" data-filter="dog" data-i18n="filter.dogs">Собаки</button>
+                    <button class="filter-btn" data-filter="cat" data-i18n="filter.cats">Кошки</button>
+                </div>
+
+                <div class="filter-bar__controls">
+                    <select id="ageFilter" class="form-control form-control--sm" aria-label="Возраст">
+                        <option value="all" data-i18n="filter.age_all">Любой возраст</option>
+                        <option value="young" data-i18n="filter.age_young">До 1 года</option>
+                        <option value="adult" data-i18n="filter.age_adult">От 1 до 3 лет</option>
+                        <option value="senior" data-i18n="filter.age_senior">Старше 3 лет</option>
+                    </select>
+
+                    <input type="search" id="searchInput" class="form-control form-control--sm" placeholder="Поиск по кличке..." data-i18n-placeholder="filter.search_placeholder">
+                </div>
+            </div>
+
+            <!-- Сетка объявлений  -->
+            <div class="pets-grid" id="petsGrid">
+                <!-- Карточка 1 -->
+                <article class="pet-card reveal" data-species="dog" data-age-group="adult" data-pet-id="1">
+                    <div class="pet-card__img-wrap">
+                        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=700&q=80" alt="Оливер" loading="lazy">
+                        <span class="pet-card__tag" data-i18n="species.dog">Собака</span>
+                    </div>
+                    <div class="pet-card__body">
+                        <div class="pet-card__head">
+                            <h3 class="pet-card__name" data-i18n="pet1.name">Оливер</h3>
+                            <span class="pet-card__age" data-i18n="pet1.age">2 года</span>
+                        </div>
+                        <div class="pet-card__meta">
+                            <span data-i18n="meta.boy">Мальчик</span>
+                            <span>•</span>
+                            <span data-i18n="meta.vaccinated">Привит</span>
+                            <span>•</span>
+                            <span data-i18n="meta.medium">Средний размер</span>
+                        </div>
+                        <p class="pet-card__desc" data-i18n="pet1.desc">
+                            Спокойный, ориентированный на человека пёс. Приучен к двухразовому выгулу и поводку, отлично ладит с детьми.
+                        </p>
+                        <div class="pet-card__actions">
+                            <button type="button" class="btn btn--outline btn--full js-details-btn"
+                                data-pet-id="1"
+                                data-image="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80"
+                                data-i18n="card.details">
+                                Подробнее
+                            </button>
+                            <a href="adopt.html?pet=1" class="btn btn--primary btn--full" data-i18n="card.adopt">Забрать</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Карточка 2 -->
+                <article class="pet-card reveal" data-species="cat" data-age-group="adult" data-pet-id="2">
+                    <div class="pet-card__img-wrap">
+                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=700&q=80" alt="Марта" loading="lazy">
+                        <span class="pet-card__tag" data-i18n="species.cat">Кошка</span>
+                    </div>
+                    <div class="pet-card__body">
+                        <div class="pet-card__head">
+                            <h3 class="pet-card__name" data-i18n="pet2.name">Марта</h3>
+                            <span class="pet-card__age" data-i18n="pet2.age">1.5 года</span>
+                        </div>
+                        <div class="pet-card__meta">
+                            <span data-i18n="meta.girl">Девочка</span>
+                            <span>•</span>
+                            <span data-i18n="meta.sterilized_f">Стерилизована</span>
+                            <span>•</span>
+                            <span data-i18n="meta.litter">Лоток 5+</span>
+                        </div>
+                        <p class="pet-card__desc" data-i18n="pet2.desc">
+                            Уравновешенная и чистоплотная кошка. Не навязчива, но с удовольствием проводит вечера рядом с хозяином.
+                        </p>
+                        <div class="pet-card__actions">
+                            <button type="button" class="btn btn--outline btn--full js-details-btn"
+                                data-pet-id="2"
+                                data-image="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80"
+                                data-i18n="card.details">
+                                Подробнее
+                            </button>
+                            <a href="adopt.html?pet=2" class="btn btn--primary btn--full" data-i18n="card.adopt">Забрать</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Карточка 3 -->
+                <article class="pet-card reveal" data-species="dog" data-age-group="young" data-pet-id="3">
+                    <div class="pet-card__img-wrap">
+                        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=700&q=80" alt="Бруно" loading="lazy">
+                        <span class="pet-card__tag" data-i18n="species.dog">Собака</span>
+                    </div>
+                    <div class="pet-card__body">
+                        <div class="pet-card__head">
+                            <h3 class="pet-card__name" data-i18n="pet3.name">Бруно</h3>
+                            <span class="pet-card__age" data-i18n="pet3.age">8 месяцев</span>
+                        </div>
+                        <div class="pet-card__meta">
+                            <span data-i18n="meta.boy">Мальчик</span>
+                            <span>•</span>
+                            <span data-i18n="meta.vaccinated">Привит</span>
+                            <span>•</span>
+                            <span data-i18n="meta.active">Активный</span>
+                        </div>
+                        <p class="pet-card__desc" data-i18n="pet3.desc">
+                            Жизнерадостный подросток, обожает длительные прогулки и обучение. Подойдёт активным людям.
+                        </p>
+                        <div class="pet-card__actions">
+                            <button type="button" class="btn btn--outline btn--full js-details-btn"
+                                data-pet-id="3"
+                                data-image="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=900&q=80"
+                                data-i18n="card.details">
+                                Подробнее
+                            </button>
+                            <a href="adopt.html?pet=3" class="btn btn--primary btn--full" data-i18n="card.adopt">Забрать</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Карточка 4 -->
+                <article class="pet-card reveal" data-species="cat" data-age-group="adult" data-pet-id="4">
+                    <div class="pet-card__img-wrap">
+                        <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=700&q=80" alt="Север" loading="lazy">
+                        <span class="pet-card__tag" data-i18n="species.cat">Кошка</span>
+                    </div>
+                    <div class="pet-card__body">
+                        <div class="pet-card__head">
+                            <h3 class="pet-card__name" data-i18n="pet4.name">Север</h3>
+                            <span class="pet-card__age" data-i18n="pet4.age">3 года</span>
+                        </div>
+                        <div class="pet-card__meta">
+                            <span data-i18n="meta.boy">Мальчик</span>
+                            <span>•</span>
+                            <span data-i18n="meta.sterilized_m">Кастрирован</span>
+                            <span>•</span>
+                            <span data-i18n="meta.calm">Спокойный</span>
+                        </div>
+                        <p class="pet-card__desc" data-i18n="pet4.desc">
+                            Солидный и невозмутимый кот с тихим голосом. Любит наблюдать за происходящим с подоконника.
+                        </p>
+                        <div class="pet-card__actions">
+                            <button type="button" class="btn btn--outline btn--full js-details-btn"
+                                data-pet-id="4"
+                                data-image="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=900&q=80"
+                                data-i18n="card.details">
+                                Подробнее
+                            </button>
+                            <a href="adopt.html?pet=4" class="btn btn--primary btn--full" data-i18n="card.adopt">Забрать</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Карточка 5 -->
+                <article class="pet-card reveal" data-species="dog" data-age-group="senior" data-pet-id="5">
+                    <div class="pet-card__img-wrap">
+                        <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=700&q=80" alt="Грета" loading="lazy">
+                        <span class="pet-card__tag" data-i18n="species.dog">Собака</span>
+                    </div>
+                    <div class="pet-card__body">
+                        <div class="pet-card__head">
+                            <h3 class="pet-card__name" data-i18n="pet5.name">Грета</h3>
+                            <span class="pet-card__age" data-i18n="pet5.age">4.5 года</span>
+                        </div>
+                        <div class="pet-card__meta">
+                            <span data-i18n="meta.girl">Девочка</span>
+                            <span>•</span>
+                            <span data-i18n="meta.sterilized_f">Стерилизована</span>
+                            <span>•</span>
+                            <span data-i18n="meta.well_behaved">Воспитанная</span>
+                        </div>
+                        <p class="pet-card__desc" data-i18n="pet5.desc">
+                            Мудрая и деликатная собака-компаньон. Не тянет поводок, идеально ведёт себя в квартире и в поездках.
+                        </p>
+                        <div class="pet-card__actions">
+                            <button type="button" class="btn btn--outline btn--full js-details-btn"
+                                data-pet-id="5"
+                                data-image="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=900&q=80"
+                                data-i18n="card.details">
+                                Подробнее
+                            </button>
+                            <a href="adopt.html?pet=5" class="btn btn--primary btn--full" data-i18n="card.adopt">Забрать</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Карточка 6 -->
+                <article class="pet-card reveal" data-species="cat" data-age-group="young" data-pet-id="6">
+                    <div class="pet-card__img-wrap">
+                        <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=700&q=80" alt="Луна" loading="lazy">
+                        <span class="pet-card__tag" data-i18n="species.cat">Кошка</span>
+                    </div>
+                    <div class="pet-card__body">
+                        <div class="pet-card__head">
+                            <h3 class="pet-card__name" data-i18n="pet6.name">Луна</h3>
+                            <span class="pet-card__age" data-i18n="pet6.age">7 месяцев</span>
+                        </div>
+                        <div class="pet-card__meta">
+                            <span data-i18n="meta.girl">Девочка</span>
+                            <span>•</span>
+                            <span data-i18n="meta.vaccinated_f">Привита</span>
+                            <span>•</span>
+                            <span data-i18n="meta.playful">Игривая</span>
+                        </div>
+                        <p class="pet-card__desc" data-i18n="pet6.desc">
+                            Любознательный котёнок-подросток. Обожает игрушки-удочки, быстро осваивается в новой обстановке.
+                        </p>
+                        <div class="pet-card__actions">
+                            <button type="button" class="btn btn--outline btn--full js-details-btn"
+                                data-pet-id="6"
+                                data-image="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=900&q=80"
+                                data-i18n="card.details">
+                                Подробнее
+                            </button>
+                            <a href="adopt.html?pet=6" class="btn btn--primary btn--full" data-i18n="card.adopt">Забрать</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Сообщение, если по фильтрам ничего не найдено -->
+            <div class="empty-state" id="emptyState" hidden>
+                <h3 data-i18n="empty.title">По выбранным параметрам анкет не найдено</h3>
+                <p data-i18n="empty.desc">Попробуйте сбросить фильтры или оставьте заявку на подбор питомца.</p>
+                <button type="button" class="btn btn--outline" id="resetFiltersBtn" data-i18n="empty.btn">Сбросить фильтры</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал сайта (в Django выносится в templates/includes/footer.html) -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div class="footer__brand">
+                <a href="index.html" class="logo">
+                    <span class="logo__mark"></span>
+                    <span class="logo__text"><span data-i18n="brand.name">Свой двор</span><span class="logo__dot">.</span></span>
+                </a>
+                <p class="footer__copy" data-i18n="footer.copy">Платформа ответственного поиска хозяев для домашних животных.</p>
+            </div>
+            <div class="footer__links">
+                <a href="index.html" data-i18n="nav.home">Главная</a>
+                <a href="catalog.html" data-i18n="nav.catalog">Объявления</a>
+                <a href="about.html" data-i18n="nav.about">О нас</a>
+                <a href="adopt.html" data-i18n="footer.form">Заявка</a>
+            </div>
+            <div class="footer__contacts">
+                <span data-i18n="footer.hours">Ежедневно с 10:00 до 20:00</span>
+                <a href="tel:+994500000000">+994 (50) 000-00-00</a>
+                <a href="mailto:info@svoydvor.example">info@svoydvor.example</a>
+            </div>
+        </div>
+    </footer>
+    <!-- Модальное окно подробной информации о питомце -->
+    <div class="modal" id="petModal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal__backdrop" id="modalBackdrop"></div>
+        <div class="modal__dialog">
+            <button type="button" class="modal__close" id="modalClose" aria-label="Закрыть окно">&times;</button>
+            <div class="modal__grid">
+                <div class="modal__img">
+                    <img src="" alt="" id="modalImg">
+                </div>
+                <div class="modal__content">
+                    <span class="badge" id="modalSpecies">Собака</span>
+                    <h3 class="modal__title" id="modalName">Имя</h3>
+                    <ul class="modal__specs">
+                        <li><strong data-i18n="modal.age">Возраст:</strong> <span id="modalAge"></span></li>
+                        <li><strong data-i18n="modal.gender">Пол:</strong> <span id="modalGender"></span></li>
+                        <li><strong data-i18n="modal.health">Здоровье:</strong> <span id="modalHealth"></span></li>
+                    </ul>
+                    <p class="modal__desc" id="modalDesc"></p>
+                    <a href="adopt.html" class="btn btn--primary btn--full" id="modalAdoptBtn" data-i18n="modal.adopt_btn">
+                        Заполнить заявку на этого питомца
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'js/main.js'%}"></script>
+</body>
+</html>

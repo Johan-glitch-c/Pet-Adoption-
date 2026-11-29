@@ -1,0 +1,189 @@
+{% load static%}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="title.about">О нас — Принципы работы и команда | Свой двор</title>
+    <link rel="stylesheet" href="{% static 'css/style.css'%}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Шапка сайта (в Django выносится в templates/includes/header.html) -->
+    <header class="header">
+        <div class="container header__inner">
+            <a href="index.html" class="logo">
+                <span class="logo__mark"></span>
+                <span class="logo__text"><span data-i18n="brand.name">Свой двор</span><span class="logo__dot">.</span></span>
+            </a>
+            <nav class="nav" id="navMenu">
+                <a href="{% url 'index' %}" class="nav__link active" data-i18n="nav.home">Главная</a>
+                <a href="{% url 'catalog'%}" class="nav__link" data-i18n="nav.catalog">Объявления</a>
+                <a href="{% url 'about'%}" class="nav__link" data-i18n="nav.about">О нас</a>
+                <a href="{% url 'adopt' %}" class="nav__link" data-i18n="nav.adopt">Заявка на усыновление</a>
+            </nav>
+            <div class="header__actions">
+                <div class="lang-switcher" role="group" aria-label="Language switcher">
+                    <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+                    <button type="button" class="lang-btn" data-lang="az">AZ</button>
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <a href="adopt.html" class="btn btn--primary btn--sm" data-i18n="nav.cta">Подать заявку</a>
+                <button class="burger" id="burgerBtn" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Заголовок страницы -->
+    <section class="page-head">
+        <div class="container reveal">
+            <div class="breadcrumbs">
+                <a href="index.html" data-i18n="nav.home">Главная</a>
+                <span>/</span>
+                <span data-i18n="nav.about">О нас</span>
+            </div>
+            <h1 class="page-head__title" data-i18n="about_page.title">О центре ответственного усыновления</h1>
+            <p class="page-head__desc" data-i18n="about_page.desc">
+                Мы объединяем проверенных кураторов, частные передержки и будущих владельцев, делая поиск питомца прозрачным и безопасным.
+            </p>
+        </div>
+    </section>
+
+    <!-- Миссия и подход -->
+    <section class="about-mission">
+        <div class="container about-mission__grid">
+            <div class="about-mission__content reveal">
+                <div class="badge" data-i18n="about.badge">Наша задача</div>
+                <h2 class="section-title" data-i18n="about.mission_title">Системный подход вместо случайных решений</h2>
+                <p class="about-text" data-i18n="about.mission_p1">
+                    Взять животное из приюта — это взвешенный шаг. Мы отказались от импульсивной передачи «в добрые руки» без подготовки. Каждое животное в нашем каталоге проходит обязательный ветеринарный карантин, вакцинацию и оценку поведения кинологом или зоопсихологом.
+                </p>
+                <p class="about-text" data-i18n="about.mission_p2">
+                    Кураторы честно описывают не только достоинства, но и особенности характера питомца, чтобы семья заранее понимала, какой образ жизни ему подойдёт.
+                </p>
+
+                <div class="about-metrics">
+                    <div class="metric-box">
+                        <span class="metric-box__num">142</span>
+                        <span class="metric-box__label" data-i18n="about.metric1">животных обрели семью за последний год</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-box__num">98%</span>
+                        <span class="metric-box__label" data-i18n="about.metric2">успешных адаптаций без возвратов</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-mission__media reveal">
+                <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=900&q=80" alt="Забота о животных">
+            </div>
+        </div>
+    </section>
+
+    <!-- Принципы работы -->
+    <section class="principles">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title" data-i18n="principles.title">Стандарты проекта</h2>
+                <p class="section-desc" data-i18n="principles.desc">Четыре правила, по которым работает каждое объявление на платформе.</p>
+            </div>
+
+            <div class="principles__grid">
+                <div class="principle-card reveal">
+                    <span class="principle-card__num">01</span>
+                    <h3 data-i18n="principles.p1_title">Ветеринарный контроль</h3>
+                    <p data-i18n="principles.p1_text">В каталог попадают только обработанные от паразитов и привитые животные с оформленным паспортом.</p>
+                </div>
+                <div class="principle-card reveal">
+                    <span class="principle-card__num">02</span>
+                    <h3 data-i18n="principles.p2_title">Обязательная стерилизация</h3>
+                    <p data-i18n="principles.p2_text">Все взрослые кошки и собаки стерилизованы или кастрированы по медицинским показаниям.</p>
+                </div>
+                <div class="principle-card reveal">
+                    <span class="principle-card__num">03</span>
+                    <h3 data-i18n="principles.p3_title">Договор передачи</h3>
+                    <p data-i18n="principles.p3_text">Питомец передаётся бесплатно, но строго по договору ответственного содержания с правом ненавязчивого отслеживания судьбы.</p>
+                </div>
+                <div class="principle-card reveal">
+                    <span class="principle-card__num">04</span>
+                    <h3 data-i18n="principles.p4_title">Сопровождение семьи</h3>
+                    <p data-i18n="principles.p4_text">Куратор остаётся на связи в первые месяцы: помогает с подбором корма, амуниции и коррекцией поведения.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Частые вопросы (FAQ) -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title" data-i18n="faq.title">Частые вопросы</h2>
+                <p class="section-desc" data-i18n="faq.desc">Ответы на основные организационные вопросы будущих хозяев.</p>
+            </div>
+
+            <div class="faq-list reveal">
+                <div class="faq-item">
+                    <button type="button" class="faq-item__question" aria-expanded="false">
+                        <span data-i18n="faq.q1">Нужно ли платить за усыновление животного?</span>
+                        <span class="faq-item__icon">+</span>
+                    </button>
+                    <div class="faq-item__answer">
+                        <p data-i18n="faq.a1">Нет, все животные передаются абсолютно бесплатно. Единственное условие — готовность обеспечить питомцу качественное питание, безопасные условия дома и своевременную ветеринарную помощь.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-item__question" aria-expanded="false">
+                        <span data-i18n="faq.q2">Можно ли взять питомца в съёмную квартиру?</span>
+                        <span class="faq-item__icon">+</span>
+                    </button>
+                    <div class="faq-item__answer">
+                        <p data-i18n="faq.a2">Да, при условии прямого согласия собственника жилья. Для кошек также обязательным требованием является наличие защитных сеток «антикошка» на открывающихся окнах.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-item__question" aria-expanded="false">
+                        <span data-i18n="faq.q3">Что происходит после отправки заявки на сайте?</span>
+                        <span class="faq-item__icon">+</span>
+                    </button>
+                    <div class="faq-item__answer">
+                        <p data-i18n="faq.a3">В течение 24 часов с вами связывается куратор выбранного животного. Вы обсуждаете детали, после чего договариваетесь о личном знакомстве в приюте или на передержке.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал сайта (в Django выносится в templates/includes/footer.html) -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div class="footer__brand">
+                <a href="index.html" class="logo">
+                    <span class="logo__mark"></span>
+                    <span class="logo__text"><span data-i18n="brand.name">Свой двор</span><span class="logo__dot">.</span></span>
+                </a>
+                <p class="footer__copy" data-i18n="footer.copy">Платформа ответственного поиска хозяев для домашних животных.</p>
+            </div>
+            <div class="footer__links">
+                <a href="index.html" data-i18n="nav.home">Главная</a>
+                <a href="catalog.html" data-i18n="nav.catalog">Объявления</a>
+                <a href="about.html" data-i18n="nav.about">О нас</a>
+                <a href="adopt.html" data-i18n="footer.form">Заявка</a>
+            </div>
+            <div class="footer__contacts">
+                <span data-i18n="footer.hours">Ежедневно с 10:00 до 20:00</span>
+                <a href="tel:+994500000000">+994 (50) 000-00-00</a>
+                <a href="mailto:info@svoydvor.example">info@svoydvor.example</a>
+            </div>
+        </div>
+    </footer>
+    <script src="{% static 'js/main.js'%}"></script>
+</body>
+</html>
