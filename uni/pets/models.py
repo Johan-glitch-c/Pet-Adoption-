@@ -16,13 +16,14 @@ class Types(models.Model):
 
 class Pets(models.Model):
     GENDERS={
-        "ML": "Boy",
-        "FM": "Girl" ,
+        "ML": "Мальчик",
+        "FM": "Девочка" ,
         "NL": None
     }
     name = models.CharField(max_length = 100)
     description = models.TextField(blank = True, null = True)
-    age = models.DecimalField(max_digits = 3,decimal_places = 1,default = 0, validators = [MinValueValidator(0)])
+    age = models.DecimalField(max_digits = 3,decimal_places = 1,default = 0, validators = [MinValueValidator(0)], blank = True, null = True)
+    months = models.IntegerField(default = 0, validators = [MinValueValidator(0)], blank = True, null = 0)
     gender = models.CharField(max_length = 2, choices = GENDERS, default = "NL")
     type_of_animal = models.ForeignKey(Types, on_delete = models.CASCADE, related_name = 'type')
     img = models.ImageField(upload_to = 'pets_photos/',blank = True, null = True)

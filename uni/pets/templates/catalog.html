@@ -79,26 +79,27 @@
 
             <!-- Сетка объявлений  -->
             <div class="pets-grid" id="petsGrid">
+                {% for pet in pets %}
                 <!-- Карточка 1 -->
                 <article class="pet-card reveal" data-species="dog" data-age-group="adult" data-pet-id="1">
                     <div class="pet-card__img-wrap">
-                        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=700&q=80" alt="Оливер" loading="lazy">
-                        <span class="pet-card__tag" data-i18n="species.dog">Собака</span>
+                        <img src="{{pet.img.url}}" alt="Оливер" loading="lazy">
+                        <span class="pet-card__tag" data-i18n="species.dog">{{pet.gender}}</span>
                     </div>
                     <div class="pet-card__body">
                         <div class="pet-card__head">
-                            <h3 class="pet-card__name" data-i18n="pet1.name">Оливер</h3>
-                            <span class="pet-card__age" data-i18n="pet1.age">2 года</span>
+                            <h3 class="pet-card__name" data-i18n="pet1.name">{{pet.name}}</h3>
+                            <span class="pet-card__age" data-i18n="pet1.age">{% if pet.age != null%} {pet.age} года {%else%} {pet.month} месяцев {%endif%}</span>
                         </div>
                         <div class="pet-card__meta">
-                            <span data-i18n="meta.boy">Мальчик</span>
+                            <span data-i18n="meta.boy">{{pet.gender}}</span>
                             <span>•</span>
-                            <span data-i18n="meta.vaccinated">Привит</span>
+                            <span data-i18n="meta.vaccinated">{{pet.health}}</span>
                             <span>•</span>
-                            <span data-i18n="meta.medium">Средний размер</span>
+                            <span data-i18n="meta.medium">{{pet.peculiarities}}</span>
                         </div>
                         <p class="pet-card__desc" data-i18n="pet1.desc">
-                            Спокойный, ориентированный на человека пёс. Приучен к двухразовому выгулу и поводку, отлично ладит с детьми.
+                            {{pet.description}}
                         </p>
                         <div class="pet-card__actions">
                             <button type="button" class="btn btn--outline btn--full js-details-btn"
@@ -111,172 +112,8 @@
                         </div>
                     </div>
                 </article>
-
-                <!-- Карточка 2 -->
-                <article class="pet-card reveal" data-species="cat" data-age-group="adult" data-pet-id="2">
-                    <div class="pet-card__img-wrap">
-                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=700&q=80" alt="Марта" loading="lazy">
-                        <span class="pet-card__tag" data-i18n="species.cat">Кошка</span>
-                    </div>
-                    <div class="pet-card__body">
-                        <div class="pet-card__head">
-                            <h3 class="pet-card__name" data-i18n="pet2.name">Марта</h3>
-                            <span class="pet-card__age" data-i18n="pet2.age">1.5 года</span>
-                        </div>
-                        <div class="pet-card__meta">
-                            <span data-i18n="meta.girl">Девочка</span>
-                            <span>•</span>
-                            <span data-i18n="meta.sterilized_f">Стерилизована</span>
-                            <span>•</span>
-                            <span data-i18n="meta.litter">Лоток 5+</span>
-                        </div>
-                        <p class="pet-card__desc" data-i18n="pet2.desc">
-                            Уравновешенная и чистоплотная кошка. Не навязчива, но с удовольствием проводит вечера рядом с хозяином.
-                        </p>
-                        <div class="pet-card__actions">
-                            <button type="button" class="btn btn--outline btn--full js-details-btn"
-                                data-pet-id="2"
-                                data-image="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80"
-                                data-i18n="card.details">
-                                Подробнее
-                            </button>
-                            <a href="adopt.html?pet=2" class="btn btn--primary btn--full" data-i18n="card.adopt">Забрать</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Карточка 3 -->
-                <article class="pet-card reveal" data-species="dog" data-age-group="young" data-pet-id="3">
-                    <div class="pet-card__img-wrap">
-                        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=700&q=80" alt="Бруно" loading="lazy">
-                        <span class="pet-card__tag" data-i18n="species.dog">Собака</span>
-                    </div>
-                    <div class="pet-card__body">
-                        <div class="pet-card__head">
-                            <h3 class="pet-card__name" data-i18n="pet3.name">Бруно</h3>
-                            <span class="pet-card__age" data-i18n="pet3.age">8 месяцев</span>
-                        </div>
-                        <div class="pet-card__meta">
-                            <span data-i18n="meta.boy">Мальчик</span>
-                            <span>•</span>
-                            <span data-i18n="meta.vaccinated">Привит</span>
-                            <span>•</span>
-                            <span data-i18n="meta.active">Активный</span>
-                        </div>
-                        <p class="pet-card__desc" data-i18n="pet3.desc">
-                            Жизнерадостный подросток, обожает длительные прогулки и обучение. Подойдёт активным людям.
-                        </p>
-                        <div class="pet-card__actions">
-                            <button type="button" class="btn btn--outline btn--full js-details-btn"
-                                data-pet-id="3"
-                                data-image="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=900&q=80"
-                                data-i18n="card.details">
-                                Подробнее
-                            </button>
-                            <a href="adopt.html?pet=3" class="btn btn--primary btn--full" data-i18n="card.adopt">Забрать</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Карточка 4 -->
-                <article class="pet-card reveal" data-species="cat" data-age-group="adult" data-pet-id="4">
-                    <div class="pet-card__img-wrap">
-                        <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=700&q=80" alt="Север" loading="lazy">
-                        <span class="pet-card__tag" data-i18n="species.cat">Кошка</span>
-                    </div>
-                    <div class="pet-card__body">
-                        <div class="pet-card__head">
-                            <h3 class="pet-card__name" data-i18n="pet4.name">Север</h3>
-                            <span class="pet-card__age" data-i18n="pet4.age">3 года</span>
-                        </div>
-                        <div class="pet-card__meta">
-                            <span data-i18n="meta.boy">Мальчик</span>
-                            <span>•</span>
-                            <span data-i18n="meta.sterilized_m">Кастрирован</span>
-                            <span>•</span>
-                            <span data-i18n="meta.calm">Спокойный</span>
-                        </div>
-                        <p class="pet-card__desc" data-i18n="pet4.desc">
-                            Солидный и невозмутимый кот с тихим голосом. Любит наблюдать за происходящим с подоконника.
-                        </p>
-                        <div class="pet-card__actions">
-                            <button type="button" class="btn btn--outline btn--full js-details-btn"
-                                data-pet-id="4"
-                                data-image="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=900&q=80"
-                                data-i18n="card.details">
-                                Подробнее
-                            </button>
-                            <a href="adopt.html?pet=4" class="btn btn--primary btn--full" data-i18n="card.adopt">Забрать</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Карточка 5 -->
-                <article class="pet-card reveal" data-species="dog" data-age-group="senior" data-pet-id="5">
-                    <div class="pet-card__img-wrap">
-                        <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=700&q=80" alt="Грета" loading="lazy">
-                        <span class="pet-card__tag" data-i18n="species.dog">Собака</span>
-                    </div>
-                    <div class="pet-card__body">
-                        <div class="pet-card__head">
-                            <h3 class="pet-card__name" data-i18n="pet5.name">Грета</h3>
-                            <span class="pet-card__age" data-i18n="pet5.age">4.5 года</span>
-                        </div>
-                        <div class="pet-card__meta">
-                            <span data-i18n="meta.girl">Девочка</span>
-                            <span>•</span>
-                            <span data-i18n="meta.sterilized_f">Стерилизована</span>
-                            <span>•</span>
-                            <span data-i18n="meta.well_behaved">Воспитанная</span>
-                        </div>
-                        <p class="pet-card__desc" data-i18n="pet5.desc">
-                            Мудрая и деликатная собака-компаньон. Не тянет поводок, идеально ведёт себя в квартире и в поездках.
-                        </p>
-                        <div class="pet-card__actions">
-                            <button type="button" class="btn btn--outline btn--full js-details-btn"
-                                data-pet-id="5"
-                                data-image="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=900&q=80"
-                                data-i18n="card.details">
-                                Подробнее
-                            </button>
-                            <a href="adopt.html?pet=5" class="btn btn--primary btn--full" data-i18n="card.adopt">Забрать</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Карточка 6 -->
-                <article class="pet-card reveal" data-species="cat" data-age-group="young" data-pet-id="6">
-                    <div class="pet-card__img-wrap">
-                        <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=700&q=80" alt="Луна" loading="lazy">
-                        <span class="pet-card__tag" data-i18n="species.cat">Кошка</span>
-                    </div>
-                    <div class="pet-card__body">
-                        <div class="pet-card__head">
-                            <h3 class="pet-card__name" data-i18n="pet6.name">Луна</h3>
-                            <span class="pet-card__age" data-i18n="pet6.age">7 месяцев</span>
-                        </div>
-                        <div class="pet-card__meta">
-                            <span data-i18n="meta.girl">Девочка</span>
-                            <span>•</span>
-                            <span data-i18n="meta.vaccinated_f">Привита</span>
-                            <span>•</span>
-                            <span data-i18n="meta.playful">Игривая</span>
-                        </div>
-                        <p class="pet-card__desc" data-i18n="pet6.desc">
-                            Любознательный котёнок-подросток. Обожает игрушки-удочки, быстро осваивается в новой обстановке.
-                        </p>
-                        <div class="pet-card__actions">
-                            <button type="button" class="btn btn--outline btn--full js-details-btn"
-                                data-pet-id="6"
-                                data-image="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=900&q=80"
-                                data-i18n="card.details">
-                                Подробнее
-                            </button>
-                            <a href="adopt.html?pet=6" class="btn btn--primary btn--full" data-i18n="card.adopt">Забрать</a>
-                        </div>
-                    </div>
-                </article>
             </div>
+            {%endfor%}
 
             <!-- Сообщение, если по фильтрам ничего не найдено -->
             <div class="empty-state" id="emptyState" hidden>

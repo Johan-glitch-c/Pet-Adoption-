@@ -1,5 +1,5 @@
 from django.shortcuts import render
-
+from .models import Pets
 # Create your views here.
 
 def index(request):
@@ -13,4 +13,9 @@ def adopt(request):
     return render(request, "adopt.html")
 
 def catalog(request):
-    return render(request, "catalog.html")
+    pets = Pets.objects.all()
+
+    context = {
+        'pets': pets
+    }
+    return render(request, "catalog.html", context)
