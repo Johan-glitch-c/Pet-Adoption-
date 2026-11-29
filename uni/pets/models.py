@@ -16,8 +16,8 @@ class Types(models.Model):
 
 class Pets(models.Model):
     GENDERS={
-        "ML": "Мальчик",
-        "FM": "Девочка" ,
+        "ML": "Boy",
+        "FM": "Girl" ,
         "NL": None
     }
     name = models.CharField(max_length = 100)

@@ -1,9 +1,10 @@
 from django.shortcuts import render
-from .models import Pets
+from .models import Pets, Types
 # Create your views here.
 
 def index(request):
-    return render(request, "index.html")
+    pets = Pets.objects.select_related("type_of_animal").order_by("-pk")[:3]
+    return render(request, "index.html", {"pets": pets})
 
 
 def about(request):
@@ -13,9 +14,10 @@ def adopt(request):
     return render(request, "adopt.html")
 
 def catalog(request):
-    pets = Pets.objects.all()
+    pets = Pets.objects.select_related("type_of_animal").order_by("pk")
 
     context = {
-        'pets': pets
+        'pets': pets,
+        'species_list': Types.objects.order_by('pk'),
     }
     return render(request, "catalog.html", context)

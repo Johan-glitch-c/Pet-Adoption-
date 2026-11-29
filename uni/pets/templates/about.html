@@ -15,14 +15,14 @@
     <!-- Шапка сайта (в Django выносится в templates/includes/header.html) -->
     <header class="header">
         <div class="container header__inner">
-            <a href="index.html" class="logo">
+            <a href="{% url 'index' %}" class="logo">
                 <span class="logo__mark"></span>
                 <span class="logo__text"><span data-i18n="brand.name">Свой двор</span><span class="logo__dot">.</span></span>
             </a>
-            <nav class="nav" id="navMenu">
-                <a href="{% url 'index' %}" class="nav__link active" data-i18n="nav.home">Главная</a>
+            <nav class="nav">
+                <a href="{% url 'index' %}" class="nav__link" data-i18n="nav.home">Главная</a>
                 <a href="{% url 'catalog'%}" class="nav__link" data-i18n="nav.catalog">Объявления</a>
-                <a href="{% url 'about'%}" class="nav__link" data-i18n="nav.about">О нас</a>
+                <a href="{% url 'about'%}" class="nav__link active" aria-current="page" data-i18n="nav.about">О нас</a>
                 <a href="{% url 'adopt' %}" class="nav__link" data-i18n="nav.adopt">Заявка на усыновление</a>
             </nav>
             <div class="header__actions">
@@ -31,8 +31,8 @@
                     <button type="button" class="lang-btn" data-lang="az">AZ</button>
                     <button type="button" class="lang-btn" data-lang="en">EN</button>
                 </div>
-                <a href="adopt.html" class="btn btn--primary btn--sm" data-i18n="nav.cta">Подать заявку</a>
-                <button class="burger" id="burgerBtn" aria-label="Меню">
+                <a href="{% url 'adopt' %}" class="btn btn--primary btn--sm" data-i18n="nav.cta">Подать заявку</a>
+                <button class="burger" aria-label="Меню">
                     <span></span>
                     <span></span>
                 </button>
@@ -44,7 +44,7 @@
     <section class="page-head">
         <div class="container reveal">
             <div class="breadcrumbs">
-                <a href="index.html" data-i18n="nav.home">Главная</a>
+                <a href="{% url 'index' %}" data-i18n="nav.home">Главная</a>
                 <span>/</span>
                 <span data-i18n="nav.about">О нас</span>
             </div>
@@ -165,17 +165,17 @@
     <footer class="footer">
         <div class="container footer__inner">
             <div class="footer__brand">
-                <a href="index.html" class="logo">
+                <a href="{% url 'index' %}" class="logo">
                     <span class="logo__mark"></span>
                     <span class="logo__text"><span data-i18n="brand.name">Свой двор</span><span class="logo__dot">.</span></span>
                 </a>
                 <p class="footer__copy" data-i18n="footer.copy">Платформа ответственного поиска хозяев для домашних животных.</p>
             </div>
             <div class="footer__links">
-                <a href="index.html" data-i18n="nav.home">Главная</a>
-                <a href="catalog.html" data-i18n="nav.catalog">Объявления</a>
-                <a href="about.html" data-i18n="nav.about">О нас</a>
-                <a href="adopt.html" data-i18n="footer.form">Заявка</a>
+                <a href="{% url 'index' %}" data-i18n="nav.home">Главная</a>
+                <a href="{% url 'catalog' %}" data-i18n="nav.catalog">Объявления</a>
+                <a href="{% url 'about' %}" data-i18n="nav.about">О нас</a>
+                <a href="{% url 'adopt' %}" data-i18n="footer.form">Заявка</a>
             </div>
             <div class="footer__contacts">
                 <span data-i18n="footer.hours">Ежедневно с 10:00 до 20:00</span>

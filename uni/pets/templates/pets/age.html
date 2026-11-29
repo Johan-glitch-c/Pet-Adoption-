@@ -1,0 +1,6 @@
+{% load l10n %}
+{% if pet.age %}
+    <span class="pet-age" data-unit="year" data-value="{{ pet.age|unlocalize }}">{{ pet.age|floatformat:"-1" }} г.</span>
+{% elif pet.months %}
+    <span class="pet-age" data-unit="month" data-value="{{ pet.months }}">{{ pet.months }} мес.</span>
+{% endif %}

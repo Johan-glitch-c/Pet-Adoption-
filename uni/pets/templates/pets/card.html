@@ -1,0 +1,27 @@
+<article class="pet-card reveal" data-species="{{ pet.type_of_animal.name }}">
+    <div class="pet-card__img-wrap">
+        {% if pet.img %}
+            <img src="{{ pet.img.url }}" alt="{{ pet.name }}" loading="lazy">
+        {% else %}
+            <span class="pet-photo-placeholder" data-i18n="card.no_photo">Пока без фото</span>
+        {% endif %}
+        <span class="pet-card__tag" {% if pet.type_of_animal.name == 'Собака' %}data-i18n="species.dog"{% elif pet.type_of_animal.name == 'Кошка' %}data-i18n="species.cat"{% endif %}>{{ pet.type_of_animal.name }}</span>
+    </div>
+    <div class="pet-card__body">
+        <div class="pet-card__head">
+            <h3 class="pet-card__name">{{ pet.name }}</h3>
+            {% include "pets/age.html" %}
+        </div>
+        <div class="pet-card__meta">
+            {% if pet.gender == 'ML' %}<span data-i18n="meta.boy">Мальчик</span>{% elif pet.gender == 'FM' %}<span data-i18n="meta.girl">Девочка</span>{% endif %}
+            {% if pet.health %}<span>{{ pet.health }}</span>{% endif %}
+            {% if pet.peculiarities %}<span>{{ pet.peculiarities }}</span>{% endif %}
+        </div>
+        {% if pet.description %}<p class="pet-card__desc">{{ pet.description }}</p>{% endif %}
+        <div class="pet-card__actions">
+            <button type="button" class="btn btn--outline btn--full" data-pet-details aria-haspopup="dialog" data-i18n="card.details">Подробнее</button>
+            <a href="{% url 'adopt' %}?pet={{ pet.pk }}" class="btn btn--primary btn--full" data-i18n="card.adopt">Забрать</a>
+        </div>
+    </div>
+    {% include "pets/modal.html" %}
+</article>

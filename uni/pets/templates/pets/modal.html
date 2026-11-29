@@ -1,0 +1,35 @@
+<dialog class="modal" aria-label="{{ pet.name }}">
+    <div class="modal__dialog">
+        <button type="button" class="modal__close" data-pet-close aria-label="Закрыть окно">&times;</button>
+        <div class="modal__grid">
+            <div class="modal__img">
+                {% if pet.img %}
+                    <img data-photo-url="{{ pet.img.url }}" alt="{{ pet.name }}">
+                {% else %}
+                    <span class="pet-photo-placeholder" data-i18n="card.no_photo">Пока без фото</span>
+                {% endif %}
+            </div>
+            <div class="modal__content">
+                <span class="badge" {% if pet.type_of_animal.name == 'Собака' %}data-i18n="species.dog"{% elif pet.type_of_animal.name == 'Кошка' %}data-i18n="species.cat"{% endif %}>{{ pet.type_of_animal.name }}</span>
+                <h3 class="modal__title">{{ pet.name }}</h3>
+                <ul class="modal__specs">
+                    {% if pet.age or pet.months %}
+                        <li><strong data-i18n="modal.age">Возраст:</strong> {% include "pets/age.html" %}</li>
+                    {% endif %}
+                    {% if pet.gender == 'ML' or pet.gender == 'FM' %}
+                        <li><strong data-i18n="modal.gender">Пол:</strong>
+                            {% if pet.gender == 'ML' %}<span data-i18n="meta.boy">Мальчик</span>{% else %}<span data-i18n="meta.girl">Девочка</span>{% endif %}
+                        </li>
+                    {% endif %}
+                    {% if pet.health_more or pet.health %}
+                        <li><strong data-i18n="modal.health">Здоровье:</strong> {{ pet.health_more|default:pet.health }}</li>
+                    {% endif %}
+                </ul>
+                <p class="modal__desc">{{ pet.pet_story|default:pet.description|default:"" }}</p>
+                <a href="{% url 'adopt' %}?pet={{ pet.pk }}" class="btn btn--primary btn--full" data-i18n="modal.adopt_btn">
+                    Заполнить заявку на этого питомца
+                </a>
+            </div>
+        </div>
+    </div>
+</dialog>

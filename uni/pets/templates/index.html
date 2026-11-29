@@ -16,11 +16,11 @@
     <!-- Шапка сайта (в Django выносится в templates/includes/header.html) -->
     <header class="header">
         <div class="container header__inner">
-            <a href="index.html" class="logo">
+            <a href="{% url 'index' %}" class="logo">
                 <span class="logo__mark"></span>
                 <span class="logo__text"><span data-i18n="brand.name">Свой двор</span><span class="logo__dot">.</span></span>
             </a>
-            <nav class="nav" id="navMenu">
+            <nav class="nav">
                 <a href="{% url 'index' %}" class="nav__link active" data-i18n="nav.home">Главная</a>
                 <a href="{% url 'catalog'%}" class="nav__link" data-i18n="nav.catalog">Объявления</a>
                 <a href="{% url 'about'%}" class="nav__link" data-i18n="nav.about">О нас</a>
@@ -32,8 +32,8 @@
                     <button type="button" class="lang-btn" data-lang="az">AZ</button>
                     <button type="button" class="lang-btn" data-lang="en">EN</button>
                 </div>
-                <a href="adopt.html" class="btn btn--primary btn--sm" data-i18n="nav.cta">Подать заявку</a>
-                <button class="burger" id="burgerBtn" aria-label="Меню">
+                <a href="{% url 'adopt' %}" class="btn btn--primary btn--sm" data-i18n="nav.cta">Подать заявку</a>
+                <button class="burger" aria-label="Меню">
                     <span></span>
                     <span></span>
                 </button>
@@ -51,8 +51,8 @@
                     Проверенные анкеты кошек и собак из приютов и от кураторов. Прозрачная история здоровья, характер и помощь на этапе адаптации.
                 </p>
                 <div class="hero__buttons">
-                    <a href="catalog.html" class="btn btn--primary" data-i18n="hero.btn_catalog">Смотреть все объявления</a>
-                    <a href="about.html" class="btn btn--secondary" data-i18n="hero.btn_about">О проекте и правилах</a>
+                    <a href="{% url 'catalog' %}" class="btn btn--primary" data-i18n="hero.btn_catalog">Смотреть все объявления</a>
+                    <a href="{% url 'about' %}" class="btn btn--secondary" data-i18n="hero.btn_about">О проекте и правилах</a>
                 </div>
                 <div class="hero__stats">
                     <div class="stat">
@@ -69,15 +69,23 @@
                     </div>
                 </div>
             </div>
+            {% with featured=pets.0 %}
+            {% if featured %}
             <div class="hero__visual reveal">
                 <div class="hero__image-card">
-                    <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80" alt="Собака ищет дом">
+                    {% if featured.img %}
+                        <img src="{{ featured.img.url }}" alt="{{ featured.name }}">
+                    {% else %}
+                        <span class="pet-photo-placeholder" data-i18n="card.no_photo">Пока без фото</span>
+                    {% endif %}
                     <div class="hero__caption">
                         <span class="status-dot"></span>
-                        <span data-i18n="hero.caption">Оливер, 2 года — готов к переезду</span>
+                        <span>{{ featured.name }}</span>
                     </div>
                 </div>
             </div>
+            {% endif %}
+            {% endwith %}
         </div>
     </section>
 
@@ -116,108 +124,15 @@
                     <h2 class="section-title" data-i18n="home_catalog.title">Недавно добавленные анкеты</h2>
                     <p class="section-desc" data-i18n="home_catalog.desc">Питомцы, которые прямо сейчас ждут знакомства</p>
                 </div>
-                <a href="catalog.html" class="btn btn--outline" data-i18n="home_catalog.all">Все объявления &rarr;</a>
+                <a href="{% url 'catalog' %}" class="btn btn--outline" data-i18n="home_catalog.all">Все объявления &rarr;</a>
             </div>
 
             <div class="pets-grid">
-                <!-- Карточка 1 -->
-                <article class="pet-card reveal" data-species="dog" data-pet-id="1">
-                    <div class="pet-card__img-wrap">
-                        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=700&q=80" alt="Оливер" loading="lazy">
-                        <span class="pet-card__tag" data-i18n="species.dog">Собака</span>
-                    </div>
-                    <div class="pet-card__body">
-                        <div class="pet-card__head">
-                            <h3 class="pet-card__name" data-i18n="pet1.name">Оливер</h3>
-                            <span class="pet-card__age" data-i18n="pet1.age">2 года</span>
-                        </div>
-                        <div class="pet-card__meta">
-                            <span data-i18n="meta.boy">Мальчик</span>
-                            <span>•</span>
-                            <span data-i18n="meta.vaccinated">Привит</span>
-                            <span>•</span>
-                            <span data-i18n="meta.medium">Средний размер</span>
-                        </div>
-                        <p class="pet-card__desc" data-i18n="pet1.desc">
-                            Спокойный, ориентированный на человека пёс. Приучен к двухразовому выгулу и поводку, отлично ладит с детьми.
-                        </p>
-                        <div class="pet-card__actions">
-                            <button type="button" class="btn btn--outline btn--full js-details-btn"
-                                data-pet-id="1"
-                                data-image="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80"
-                                data-i18n="card.details">
-                                Подробнее
-                            </button>
-                            <a href="adopt.html?pet=1" class="btn btn--primary btn--full" data-i18n="card.adopt">Забрать</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Карточка 2 -->
-                <article class="pet-card reveal" data-species="cat" data-pet-id="2">
-                    <div class="pet-card__img-wrap">
-                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=700&q=80" alt="Марта" loading="lazy">
-                        <span class="pet-card__tag" data-i18n="species.cat">Кошка</span>
-                    </div>
-                    <div class="pet-card__body">
-                        <div class="pet-card__head">
-                            <h3 class="pet-card__name" data-i18n="pet2.name">Марта</h3>
-                            <span class="pet-card__age" data-i18n="pet2.age">1.5 года</span>
-                        </div>
-                        <div class="pet-card__meta">
-                            <span data-i18n="meta.girl">Девочка</span>
-                            <span>•</span>
-                            <span data-i18n="meta.sterilized_f">Стерилизована</span>
-                            <span>•</span>
-                            <span data-i18n="meta.litter">Лоток 5+</span>
-                        </div>
-                        <p class="pet-card__desc" data-i18n="pet2.desc">
-                            Уравновешенная и чистоплотная кошка. Не навязчива, но с удовольствием проводит вечера рядом с хозяином.
-                        </p>
-                        <div class="pet-card__actions">
-                            <button type="button" class="btn btn--outline btn--full js-details-btn"
-                                data-pet-id="2"
-                                data-image="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80"
-                                data-i18n="card.details">
-                                Подробнее
-                            </button>
-                            <a href="adopt.html?pet=2" class="btn btn--primary btn--full" data-i18n="card.adopt">Забрать</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Карточка 3 -->
-                <article class="pet-card reveal" data-species="dog" data-pet-id="3">
-                    <div class="pet-card__img-wrap">
-                        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=700&q=80" alt="Бруно" loading="lazy">
-                        <span class="pet-card__tag" data-i18n="species.dog">Собака</span>
-                    </div>
-                    <div class="pet-card__body">
-                        <div class="pet-card__head">
-                            <h3 class="pet-card__name" data-i18n="pet3.name">Бруно</h3>
-                            <span class="pet-card__age" data-i18n="pet3.age">8 месяцев</span>
-                        </div>
-                        <div class="pet-card__meta">
-                            <span data-i18n="meta.boy">Мальчик</span>
-                            <span>•</span>
-                            <span data-i18n="meta.vaccinated">Привит</span>
-                            <span>•</span>
-                            <span data-i18n="meta.active">Активный</span>
-                        </div>
-                        <p class="pet-card__desc" data-i18n="pet3.desc">
-                            Жизнерадостный подросток, обожает длительные прогулки и обучение. Подойдёт активным людям.
-                        </p>
-                        <div class="pet-card__actions">
-                            <button type="button" class="btn btn--outline btn--full js-details-btn"
-                                data-pet-id="3"
-                                data-image="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=900&q=80"
-                                data-i18n="card.details">
-                                Подробнее
-                            </button>
-                            <a href="adopt.html?pet=3" class="btn btn--primary btn--full" data-i18n="card.adopt">Забрать</a>
-                        </div>
-                    </div>
-                </article>
+                {% for pet in pets %}
+                    {% include "pets/card.html" %}
+                {% empty %}
+                    <p data-i18n="catalog.no_pets">Пока нет объявлений.</p>
+                {% endfor %}
             </div>
         </div>
     </section>
@@ -230,7 +145,7 @@
                     <h2 class="section-title" data-i18n="cta.title">Готовы подарить дом питомцу?</h2>
                     <p class="section-desc" data-i18n="cta.desc">Заполните анкету кандидата, и куратор свяжется с вами для согласования встречи.</p>
                 </div>
-                <a href="adopt.html" class="btn btn--primary btn--lg" data-i18n="cta.btn">Перейти к анкете</a>
+                <a href="{% url 'adopt' %}" class="btn btn--primary btn--lg" data-i18n="cta.btn">Перейти к анкете</a>
             </div>
         </div>
     </section>
@@ -239,17 +154,17 @@
     <footer class="footer">
         <div class="container footer__inner">
             <div class="footer__brand">
-                <a href="index.html" class="logo">
+                <a href="{% url 'index' %}" class="logo">
                     <span class="logo__mark"></span>
                     <span class="logo__text"><span data-i18n="brand.name">Свой двор</span><span class="logo__dot">.</span></span>
                 </a>
                 <p class="footer__copy" data-i18n="footer.copy">Платформа ответственного поиска хозяев для домашних животных.</p>
             </div>
             <div class="footer__links">
-                <a href="index.html" data-i18n="nav.home">Главная</a>
-                <a href="catalog.html" data-i18n="nav.catalog">Объявления</a>
-                <a href="about.html" data-i18n="nav.about">О нас</a>
-                <a href="adopt.html" data-i18n="footer.form">Заявка</a>
+                <a href="{% url 'index' %}" data-i18n="nav.home">Главная</a>
+                <a href="{% url 'catalog' %}" data-i18n="nav.catalog">Объявления</a>
+                <a href="{% url 'about' %}" data-i18n="nav.about">О нас</a>
+                <a href="{% url 'adopt' %}" data-i18n="footer.form">Заявка</a>
             </div>
             <div class="footer__contacts">
                 <span data-i18n="footer.hours">Ежедневно с 10:00 до 20:00</span>
@@ -259,30 +174,7 @@
         </div>
     </footer>
     <!-- Модальное окно подробной информации о питомце -->
-    <div class="modal" id="petModal" aria-hidden="true" role="dialog" aria-modal="true">
-        <div class="modal__backdrop" id="modalBackdrop"></div>
-        <div class="modal__dialog">
-            <button type="button" class="modal__close" id="modalClose" aria-label="Закрыть окно">&times;</button>
-            <div class="modal__grid">
-                <div class="modal__img">
-                    <img src="" alt="" id="modalImg">
-                </div>
-                <div class="modal__content">
-                    <span class="badge" id="modalSpecies">Собака</span>
-                    <h3 class="modal__title" id="modalName">Имя</h3>
-                    <ul class="modal__specs">
-                        <li><strong data-i18n="modal.age">Возраст:</strong> <span id="modalAge"></span></li>
-                        <li><strong data-i18n="modal.gender">Пол:</strong> <span id="modalGender"></span></li>
-                        <li><strong data-i18n="modal.health">Здоровье:</strong> <span id="modalHealth"></span></li>
-                    </ul>
-                    <p class="modal__desc" id="modalDesc"></p>
-                    <a href="adopt.html" class="btn btn--primary btn--full" id="modalAdoptBtn" data-i18n="modal.adopt_btn">
-                        Заполнить заявку на этого питомца
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
     <script src="{%static 'js/main.js'%}"></script>
+    <script src="{% static 'js/pets.js' %}" defer></script>
 </body>
 </html>

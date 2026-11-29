@@ -12,16 +12,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Шапка сайта (в Django выносится в templates/includes/header.html) -->
+    <!-- Шапка сайта  -->
     <header class="header">
         <div class="container header__inner">
-            <a href="index.html" class="logo">
+            <a href="{% url 'index' %}" class="logo">
                 <span class="logo__mark"></span>
                 <span class="logo__text"><span data-i18n="brand.name">Свой двор</span><span class="logo__dot">.</span></span>
             </a>
-            <nav class="nav" id="navMenu">
-                <a href="{% url 'index' %}" class="nav__link active" data-i18n="nav.home">Главная</a>
-                <a href="{% url 'catalog'%}" class="nav__link" data-i18n="nav.catalog">Объявления</a>
+            <nav class="nav">
+                <a href="{% url 'index' %}" class="nav__link" data-i18n="nav.home">Главная</a>
+                <a href="{% url 'catalog'%}" class="nav__link active" aria-current="page" data-i18n="nav.catalog">Объявления</a>
                 <a href="{% url 'about'%}" class="nav__link" data-i18n="nav.about">О нас</a>
                 <a href="{% url 'adopt' %}" class="nav__link" data-i18n="nav.adopt">Заявка на усыновление</a>
             </nav>
@@ -31,8 +31,8 @@
                     <button type="button" class="lang-btn" data-lang="az">AZ</button>
                     <button type="button" class="lang-btn" data-lang="en">EN</button>
                 </div>
-                <a href="adopt.html" class="btn btn--primary btn--sm" data-i18n="nav.cta">Подать заявку</a>
-                <button class="burger" id="burgerBtn" aria-label="Меню">
+                <a href="{% url 'adopt' %}" class="btn btn--primary btn--sm" data-i18n="nav.cta">Подать заявку</a>
+                <button class="burger" aria-label="Меню">
                     <span></span>
                     <span></span>
                 </button>
@@ -44,7 +44,7 @@
     <section class="page-head">
         <div class="container reveal">
             <div class="breadcrumbs">
-                <a href="index.html" data-i18n="nav.home">Главная</a>
+                <a href="{% url 'index' %}" data-i18n="nav.home">Главная</a>
                 <span>/</span>
                 <span data-i18n="nav.catalog">Объявления</span>
             </div>
@@ -56,70 +56,42 @@
     </section>
 
     <!-- Панель фильтрации и поиска -->
-    <section class="catalog catalog--page">
+    <section class="catalog catalog--page" data-pet-catalog>
         <div class="container">
             <div class="filter-bar reveal">
                 <div class="filters" role="group" aria-label="Вид животного">
-                    <button class="filter-btn active" data-filter="all" data-i18n="filter.all">Все (6)</button>
-                    <button class="filter-btn" data-filter="dog" data-i18n="filter.dogs">Собаки</button>
-                    <button class="filter-btn" data-filter="cat" data-i18n="filter.cats">Кошки</button>
+                    <button type="button" class="filter-btn active" data-filter="" aria-pressed="true"><span data-i18n="filter.all">Все</span> ({{ pets|length }})</button>
+                    {% for species in species_list %}
+                        <button type="button" class="filter-btn" data-filter="{{ species.name }}" aria-pressed="false"
+                            {% if species.name == 'Собака' %}data-i18n="filter.dogs"{% elif species.name == 'Кошка' %}data-i18n="filter.cats"{% endif %}>{{ species.name }}</button>
+                    {% endfor %}
                 </div>
 
                 <div class="filter-bar__controls">
-                    <select id="ageFilter" class="form-control form-control--sm" aria-label="Возраст">
+                    <select data-age-filter class="form-control form-control--sm" aria-label="Возраст">
                         <option value="all" data-i18n="filter.age_all">Любой возраст</option>
                         <option value="young" data-i18n="filter.age_young">До 1 года</option>
                         <option value="adult" data-i18n="filter.age_adult">От 1 до 3 лет</option>
                         <option value="senior" data-i18n="filter.age_senior">Старше 3 лет</option>
                     </select>
 
-                    <input type="search" id="searchInput" class="form-control form-control--sm" placeholder="Поиск по кличке..." data-i18n-placeholder="filter.search_placeholder">
+                    <input type="search" data-pet-search class="form-control form-control--sm" placeholder="Поиск по кличке..." data-i18n-placeholder="filter.search_placeholder">
                 </div>
             </div>
 
             <!-- Сетка объявлений  -->
-            <div class="pets-grid" id="petsGrid">
+            <div class="pets-grid">
                 {% for pet in pets %}
-                <!-- Карточка 1 -->
-                <article class="pet-card reveal" data-species="dog" data-age-group="adult" data-pet-id="1">
-                    <div class="pet-card__img-wrap">
-                        <img src="{{pet.img.url}}" alt="Оливер" loading="lazy">
-                        <span class="pet-card__tag" data-i18n="species.dog">{{pet.gender}}</span>
-                    </div>
-                    <div class="pet-card__body">
-                        <div class="pet-card__head">
-                            <h3 class="pet-card__name" data-i18n="pet1.name">{{pet.name}}</h3>
-                            <span class="pet-card__age" data-i18n="pet1.age">{% if pet.age != null%} {pet.age} года {%else%} {pet.month} месяцев {%endif%}</span>
-                        </div>
-                        <div class="pet-card__meta">
-                            <span data-i18n="meta.boy">{{pet.gender}}</span>
-                            <span>•</span>
-                            <span data-i18n="meta.vaccinated">{{pet.health}}</span>
-                            <span>•</span>
-                            <span data-i18n="meta.medium">{{pet.peculiarities}}</span>
-                        </div>
-                        <p class="pet-card__desc" data-i18n="pet1.desc">
-                            {{pet.description}}
-                        </p>
-                        <div class="pet-card__actions">
-                            <button type="button" class="btn btn--outline btn--full js-details-btn"
-                                data-pet-id="1"
-                                data-image="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80"
-                                data-i18n="card.details">
-                                Подробнее
-                            </button>
-                            <a href="adopt.html?pet=1" class="btn btn--primary btn--full" data-i18n="card.adopt">Забрать</a>
-                        </div>
-                    </div>
-                </article>
+                    {% include "pets/card.html" %}
+                {% endfor %}
             </div>
-            {%endfor%}
-
             <!-- Сообщение, если по фильтрам ничего не найдено -->
-            <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-state" data-empty-state {% if pets %}hidden{% endif %}>
+                {% if pets %}
                 <h3 data-i18n="empty.title">По выбранным параметрам анкет не найдено</h3>
                 <p data-i18n="empty.desc">Попробуйте сбросить фильтры или оставьте заявку на подбор питомца.</p>
-                <button type="button" class="btn btn--outline" id="resetFiltersBtn" data-i18n="empty.btn">Сбросить фильтры</button>
+                <button type="button" class="btn btn--outline" data-reset data-i18n="empty.btn">Сбросить фильтры</button>
+                {% else %}<h3 data-i18n="catalog.no_pets">Пока нет объявлений.</h3>{% endif %}
             </div>
         </div>
     </section>
@@ -128,17 +100,17 @@
     <footer class="footer">
         <div class="container footer__inner">
             <div class="footer__brand">
-                <a href="index.html" class="logo">
+                <a href="{% url 'index' %}" class="logo">
                     <span class="logo__mark"></span>
                     <span class="logo__text"><span data-i18n="brand.name">Свой двор</span><span class="logo__dot">.</span></span>
                 </a>
                 <p class="footer__copy" data-i18n="footer.copy">Платформа ответственного поиска хозяев для домашних животных.</p>
             </div>
             <div class="footer__links">
-                <a href="index.html" data-i18n="nav.home">Главная</a>
-                <a href="catalog.html" data-i18n="nav.catalog">Объявления</a>
-                <a href="about.html" data-i18n="nav.about">О нас</a>
-                <a href="adopt.html" data-i18n="footer.form">Заявка</a>
+                <a href="{% url 'index' %}" data-i18n="nav.home">Главная</a>
+                <a href="{% url 'catalog' %}" data-i18n="nav.catalog">Объявления</a>
+                <a href="{% url 'about' %}" data-i18n="nav.about">О нас</a>
+                <a href="{% url 'adopt' %}" data-i18n="footer.form">Заявка</a>
             </div>
             <div class="footer__contacts">
                 <span data-i18n="footer.hours">Ежедневно с 10:00 до 20:00</span>
@@ -148,30 +120,7 @@
         </div>
     </footer>
     <!-- Модальное окно подробной информации о питомце -->
-    <div class="modal" id="petModal" aria-hidden="true" role="dialog" aria-modal="true">
-        <div class="modal__backdrop" id="modalBackdrop"></div>
-        <div class="modal__dialog">
-            <button type="button" class="modal__close" id="modalClose" aria-label="Закрыть окно">&times;</button>
-            <div class="modal__grid">
-                <div class="modal__img">
-                    <img src="" alt="" id="modalImg">
-                </div>
-                <div class="modal__content">
-                    <span class="badge" id="modalSpecies">Собака</span>
-                    <h3 class="modal__title" id="modalName">Имя</h3>
-                    <ul class="modal__specs">
-                        <li><strong data-i18n="modal.age">Возраст:</strong> <span id="modalAge"></span></li>
-                        <li><strong data-i18n="modal.gender">Пол:</strong> <span id="modalGender"></span></li>
-                        <li><strong data-i18n="modal.health">Здоровье:</strong> <span id="modalHealth"></span></li>
-                    </ul>
-                    <p class="modal__desc" id="modalDesc"></p>
-                    <a href="adopt.html" class="btn btn--primary btn--full" id="modalAdoptBtn" data-i18n="modal.adopt_btn">
-                        Заполнить заявку на этого питомца
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
     <script src="{% static 'js/main.js'%}"></script>
+    <script src="{% static 'js/pets.js' %}" defer></script>
 </body>
 </html>
