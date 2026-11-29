@@ -39,3 +39,12 @@ class Pets(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class Telebot(models.Model):
+    chat_id = models.CharField(max_length = 40)
+    token = models.CharField(max_length = 80)
+    message = models.TextField()
+
+    def __str__(self):
+        return self.chat_id

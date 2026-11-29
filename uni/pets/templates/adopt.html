@@ -16,7 +16,7 @@
     <!-- Шапка сайта (в Django выносится в templates/includes/header.html) -->
     <header class="header">
         <div class="container header__inner">
-            <a href="index.html" class="logo">
+            <a href="{% url 'index' %}" class="logo">
                 <span class="logo__mark"></span>
                 <span class="logo__text"><span data-i18n="brand.name">Свой двор</span><span class="logo__dot">.</span></span>
             </a>
@@ -32,7 +32,7 @@
                     <button type="button" class="lang-btn" data-lang="az">AZ</button>
                     <button type="button" class="lang-btn" data-lang="en">EN</button>
                 </div>
-                <a href="adopt.html" class="btn btn--primary btn--sm" data-i18n="nav.cta">Подать заявку</a>
+                <a href="{% url 'adopt' %}" class="btn btn--primary btn--sm" data-i18n="nav.cta">Подать заявку</a>
                 <button class="burger" id="burgerBtn" aria-label="Меню">
                     <span></span>
                     <span></span>
