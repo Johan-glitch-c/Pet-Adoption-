@@ -13,7 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Шапка сайта (в Django выносится в templates/includes/header.html) -->
+    <!-- Шапка сайта -->
     <header class="header">
         <div class="container header__inner">
             <a href="{% url 'index' %}" class="logo">
@@ -78,9 +78,8 @@
                     </div>
                 </div>
 
-                <!-- Форма подготовлена для Django (POST + CSRF + автоматический выбор ?pet=ID из URL) -->
+                <!-- Форма подготовлена для Django  -->
                 <form class="adopt-form" id="adoptionForm" action="/api/adopt/" method="POST" novalidate>
-                    <!-- В Django шаблоне замените на {% csrf_token %} -->
                     <input type="hidden" name="csrfmiddlewaretoken" value="django-csrf-placeholder">
 
                     <div class="form-group">
@@ -174,7 +173,7 @@
         </div>
     </section>
 
-    <!-- Подвал сайта (в Django выносится в templates/includes/footer.html) -->
+    <!-- Подвал сайта -->
     <footer class="footer">
         <div class="container footer__inner">
             <div class="footer__brand">
